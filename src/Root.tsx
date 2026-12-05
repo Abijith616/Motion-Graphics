@@ -6,7 +6,7 @@ import {FPS, H, W} from './theme';
 
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition id="ScuderiaFerrari" component={Video} durationInFrames={Math.ceil(DURATION_SEC * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="Mind" component={Video} durationInFrames={Math.ceil(DURATION_SEC * FPS)} fps={FPS} width={W} height={H} />
     <Folder name="Brand">
       <Still id="LogoBefore" component={LogoCardLight} width={W} height={H} />
       <Still id="LogoAfter" component={LogoCardDark} width={W} height={H} />

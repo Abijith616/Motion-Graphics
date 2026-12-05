@@ -5,13 +5,8 @@ node_modules/
 out/
 *.mp4
 
-# previous (FreeBSD) video project — not part of this repo
-Released/
-
 # unused / large source assets
-0070-landscape-scenery-illustrations.zip
 DrawKit Vector Illustration Landscape & Scenery/
-public/music.wav
 
 # local / OS / editor junk
 .DS_Store
@@ -23,3 +18,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# raw downloaded sheets (decoded into public/art by tools/prep_assets.py)
+assets_src/

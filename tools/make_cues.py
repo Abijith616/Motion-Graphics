@@ -31,7 +31,7 @@ for b in bad: print('NOT FOUND:', b)
 print(len(out), 'cues')
 
 # manual cues Whisper missed (from silence analysis) + JSON copy for the music generator
-extra = {'autoavio': 365.8}
+extra = {}
 with open(sys.argv[3], 'a') as fh:
     fh.write('\nexport const QX = ' + json.dumps(extra) + ' as const;\n')
 json.dump({k: s for k, s, e in out} | extra | {'_end': words[-1]['e']}, open(sys.argv[3].replace('.ts', '.json'), 'w'), indent=1)

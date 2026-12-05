@@ -7,7 +7,7 @@ const [outDir, ...times] = process.argv.slice(2);
 fs.mkdirSync(outDir, {recursive: true});
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
 const browser = await openBrowser('chrome');
-const composition = await selectComposition({serveUrl, id: 'ScuderiaFerrari', puppeteerInstance: browser});
+const composition = await selectComposition({serveUrl, id: 'Mind', puppeteerInstance: browser});
 for (const t of times) {
   const fr = Math.round(Number(t) * composition.fps);
   await renderStill({serveUrl, composition, frame: fr, output: path.join(outDir, `t${Number(t).toFixed(2).padStart(7, '0')}.jpg`), imageFormat: 'jpeg', scale: 0.4, puppeteerInstance: browser});

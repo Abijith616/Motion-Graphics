@@ -12,11 +12,11 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  COMP: ScuderiaFerrari
+  COMP: Mind
   CHUNKS: 16
   SCALE: 2      # 1920x1080 composition x2 = 3840x2160
   CRF: 16       # visually lossless H.264
-  OUT: ScuderiaFerrari-4K-60fps.mp4
+  OUT: Mind-4K-60fps.mp4
 
 jobs:
   # ---- video in parallel chunks (each renders a frame range, muted)
@@ -40,8 +40,8 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, math, os
-          end = json.load(open('src/cues.json'))['_end']
-          total = math.ceil((end + 4.5) * 60)          # 60 fps; must match DURATION_SEC in src/Video.tsx and FPS in src/theme.ts
+          tl = json.load(open('src/timeline.json'))   # same numbers as DURATION_SEC in src/time.ts
+          total = math.ceil((tl['intro'] + tl['voEnd'] + tl['tail']) * tl['fps'])
           n = int(os.environ['CHUNKS']); i = int(${{ matrix.chunk }})
           size = math.ceil(total / n)
           a, b = i * size, min(total, (i + 1) * size) - 1
@@ -92,18 +92,24 @@ jobs:
         with:
           path: parts
           merge-multiple: true
+      - name: Master the soundtrack for YouTube (-14 LUFS, -1 dBTP, two-pass loudnorm)
+        run: |
+          ffmpeg -hide_banner -nostats -i parts/audio.wav -af loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json -f null - 2> pass1.txt
+          sed -n '/^{/,/^}/p' pass1.txt > m.json
+          F=$(python3 -c "import json; m=json.load(open('m.json')); print('loudnorm=I=-14:TP=-1.0:LRA=11:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true' % (m['input_i'], m['input_tp'], m['input_lra'], m['input_thresh'], m['target_offset']))")
+          ffmpeg -hide_banner -y -i parts/audio.wav -af "$F,alimiter=limit=0.89:level=false,aresample=48000" -c:a pcm_s16le master.wav
       - name: Concatenate + mux
         run: |
           for i in $(seq 0 $((CHUNKS - 1))); do echo "file 'parts/chunk-$i.mp4'"; done > list.txt
-          ffmpeg -y -f concat -safe 0 -i list.txt -i parts/audio.wav \
-            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart \
+          ffmpeg -y -f concat -safe 0 -i list.txt -i master.wav \
+            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest \
             "$OUT"
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -of compact "$OUT" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Report loudness (target about -14 LUFS for YouTube)
-        run: ffmpeg -hide_banner -i "$OUT" -af loudnorm=print_format=summary -f null - 2>&1 | grep -E "Input (Integrated|True Peak)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Report loudness (YouTube target about -14 LUFS)
+        run: ffmpeg -hide_banner -nostats -i "$OUT" -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: ScuderiaFerrari-4K-60fps
+          name: Mind-4K-60fps
           path: ${{ env.OUT }}
           retention-days: 14
       # only the finished video stays on the run page
