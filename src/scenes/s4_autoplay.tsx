@@ -2,7 +2,8 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {useCurrentFrame} from '../frame';
 import {DrawPath, Note, PlayIcon, SeqCard} from '../components/Music';
-import {Backdrop, Sprite} from '../components/Sprite';
+import {Backdrop} from '../components/Sprite';
+import {Pose} from '../components/Pose';
 import {pop, prog, range} from '../lib';
 import {SceneDef, sx} from '../scene';
 import {P, SEQ, head} from '../theme';
@@ -37,7 +38,7 @@ const Autoplay: React.FC = () => {
           </div>
         );
       })}
-      <Sprite name="char/hoodie" x={walkX} y={1030 - step * 10} h={h} rot={Math.sin(t * Math.PI * 1.9) * 2} />
+      <Pose k="owen/walk-right-stride" x={walkX} y={1030 - step * 10} h={h} rot={Math.sin(t * Math.PI * 1.9) * 2} sy={1 + step * 0.012} />
 
       {/* the sequence keeps playing by itself: cards keep appearing */}
       {new Array(N).fill(0).map((_, i) => {

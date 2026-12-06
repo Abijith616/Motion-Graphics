@@ -2,7 +2,8 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {useCurrentFrame} from '../frame';
 import {DrawPath, Headline, NoteHalo, SeqCard} from '../components/Music';
-import {Backdrop, Sprite, aspect} from '../components/Sprite';
+import {Backdrop} from '../components/Sprite';
+import {Actor, PoseKey, poseHead} from '../components/Pose';
 import {pop, prog, range} from '../lib';
 import {SceneDef, sx} from '../scene';
 import {P, SEQ, body} from '../theme';
@@ -11,16 +12,18 @@ import {q, qe} from '../time';
 const A = 2.6; // scene in (under the logo iris)
 const B = q('repeated') - 0.2;
 
-/** Hero standing in his living room; returns his head-top point for halos. */
-export const HERO = {x: 1290, y: 1066, h: 880};
-export const heroHead = (x = HERO.x, h = HERO.h, y = HERO.y) => ({x: x + h * aspect('char/hoodie') * 0.03, y: y - h * 0.955});
+/** Owen standing in his living room; returns his head-top point for halos. */
+export const HERO = {x: 1290, y: 1066, h: 860};
+export const heroHead = (x = HERO.x, h = HERO.h, y = HERO.y, k: PoseKey = 'owen/relaxed-listening') => {
+  const p = poseHead(k, x, y, h);
+  return {x: p.x + h * 0.03, y: p.y + h * 0.02};
+};
 
-/** Hoodie hero with breathing + optional little "listening" sway. */
-export const Hero: React.FC<{x?: number; y?: number; h?: number; flip?: boolean; sway?: number; sy?: number}> = ({x = HERO.x, y = HERO.y, h = HERO.h, flip, sway = 0, sy = 1}) => {
+/** Owen acting through `beats` (pose changes pop), with an optional little "listening" sway. */
+export const Hero: React.FC<{beats?: [number, PoseKey][]; x?: number; y?: number; h?: number; flip?: boolean; sway?: number}> = ({beats = [[0, 'owen/relaxed-listening']], x = HERO.x, y = HERO.y, h = HERO.h, flip, sway = 0}) => {
   const frame = useCurrentFrame();
-  const breathe = 1 + Math.sin(frame / 22) * 0.006;
   const rot = Math.sin(frame / 14) * 1.4 * sway;
-  return <Sprite name="char/hoodie" x={x} y={y} h={h} flip={flip} rot={rot} sy={breathe * sy} sx={1 / breathe} />;
+  return <Actor beats={beats} x={x} y={y} h={h} flip={flip} rot={rot} shadow={0.25} />;
 };
 
 const Hook: React.FC = () => {
@@ -37,9 +40,9 @@ const Hook: React.FC = () => {
       {/* warm wash pulls focus to the hero */}
       <AbsoluteFill style={{background: `radial-gradient(ellipse at 68% 45%, transparent 30%, ${P.plum}55 100%)`}} />
       <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translateY(${(1 - enter) * 80}px)`}}>
-        <Hero sway={prog(frame, q('familiar'), 0.6)} />
+        <Hero beats={[[0, 'owen/relaxed-listening'], [q('predict') - 0.05, 'owen/idea-pointing-up']]} sway={prog(frame, q('familiar'), 0.6) * (1 - prog(frame, q('predict') - 0.1, 0.3))} />
       </div>
-      <Sprite name="char/cat" x={1800} y={1084} h={250} sy={1 + Math.sin(frame / 25) * 0.01} />
+      <Actor beats={[[0, 'milo/purring-happy-closed-eyes'], [q('predict') + 0.25, 'milo/curious-head-tilt']]} x={1790} y={1084} h={270} shadow={0.25} phase={1.3} />
       <NoteHalo x={hh.x} y={hh.y + 6} p={pop(frame, q('familiar'), 13)} speed={0.32} />
 
       {/* title card */}

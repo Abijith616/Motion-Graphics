@@ -3,6 +3,7 @@ import {AbsoluteFill, interpolate} from 'remotion';
 import {useCurrentFrame} from '../frame';
 import {DrawPath, Note, PlayIcon, SeqCard, Tag} from '../components/Music';
 import {Backdrop, Sprite} from '../components/Sprite';
+import {Actor} from '../components/Pose';
 import {pop, prog, range} from '../lib';
 import {SceneDef, sx} from '../scene';
 import {P, SEQ, head} from '../theme';
@@ -51,7 +52,7 @@ const Sequence: React.FC = () => {
         );
       })}
       <Sprite name="prop/speaker" x={1790} y={1090} h={300} />
-      <Sprite name="char/coffee" x={960} y={1012} h={700} rot={listenSway} />
+      <Actor beats={[[0, 'maya/relaxed-holding-cup-aside'], [q('repeated') + 0.35, 'maya/talking-eyes-closed']]} x={960} y={1012} h={700} rot={listenSway} shadow={0.25} />
       {/* play counter */}
       <div style={{position: 'absolute', left: 960, top: 230, transform: `translate(-50%, -50%) scale(${counterIn})`, display: 'flex', alignItems: 'center', gap: 14, background: P.plum, padding: '12px 30px 12px 18px', borderRadius: 50, boxShadow: `0 8px 0 ${P.plumDeep}55`, opacity: 1 - prog(frame, q('stores') + 0.6, 0.4)}}>
         <PlayIcon size={52} color={P.mustard} replay spin={frame * 6} />

@@ -3,7 +3,8 @@ import {AbsoluteFill} from 'remotion';
 import {useCurrentFrame} from '../frame';
 import {BrandBackground, Wordmark, tagFont, BRAND} from '../brand/Noosphere';
 import {Bubble, Note} from '../components/Music';
-import {Backdrop, Sprite} from '../components/Sprite';
+import {Backdrop} from '../components/Sprite';
+import {Actor} from '../components/Pose';
 import {pop, prog, range} from '../lib';
 import {SceneDef, sx} from '../scene';
 import {P, SEQ, body} from '../theme';
@@ -27,10 +28,10 @@ const Outro: React.FC = () => {
   return (
     <AbsoluteFill>
       <Backdrop name="park" k={k} s0={1.08} s1={1.12} origin="50% 70%" />
-      <Sprite name="char/hoodie" x={1240} y={1050} h={700} sy={1 + Math.sin(frame / 20) * 0.006} />
-      <Sprite name="char/dog" x={1500} y={1060} h={330} rot={Math.sin(t * 6) * 2} />
-      <Sprite name="char/waver" x={900} y={1060} h={480} rot={wave} sy={1 + Math.abs(Math.sin(t * 5)) * 0.02} />
-      <div style={{position: 'absolute', left: 640, top: 470, transform: `scale(${pop(frame, A + 0.25, 10)})`, transformOrigin: '90% 100%'}}>
+      <Actor beats={[[0, 'maya/relaxed-holding-cup-aside'], [A + 0.35, 'maya/explaining-open-smile']]} x={820} y={1050} h={680} shadow={0.3} phase={1} />
+      <Actor beats={[[0, 'owen/waving-smiling']]} x={1240} y={1050} h={700} rot={wave * 0.4} shadow={0.3} />
+      <Actor beats={[[0, 'buddy/sitting-tongue-out']]} x={1530} y={1062} h={390} rot={Math.sin(t * 6) * 1.5} shadow={0.3} phase={2} />
+      <div style={{position: 'absolute', left: 880, top: 250, transform: `scale(${pop(frame, A + 0.25, 10)})`, transformOrigin: '90% 100%'}}>
         <Bubble size={52} right>See you!</Bubble>
       </div>
       {new Array(6).fill(0).map((_, i) => {

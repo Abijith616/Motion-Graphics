@@ -3,6 +3,7 @@ import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {useCurrentFrame} from '../frame';
 import {Bubble, DrawPath, Headline, SeqCard, Tag} from '../components/Music';
 import {SunburstBg, Sprite} from '../components/Sprite';
+import {Actor} from '../components/Pose';
 import {bob, pop, prog} from '../lib';
 import {SceneDef, sx} from '../scene';
 import {P, SEQ, head} from '../theme';
@@ -50,8 +51,8 @@ const Trigger: React.FC = () => {
       <Headline lines={['A SMALL TRIGGER']} x={960} y={50} at={A + 0.15} out={s0 - 0.3} size={110} align="center" color={P.plum} shadow={P.mustard} />
 
       <Panel i={0} at={q('word') - 0.1} label="A WORD" bg={P.mint}>
-        <Sprite name="char/beanie" x={120} y={760} h={640} />
-        <Sprite name="char/braid" x={330} y={770} h={640} flip />
+        <Actor beats={[[0, 'maya/explaining-open-smile']]} x={115} y={720} h={600} shadow={0} />
+        <Actor beats={[[0, 'owen/relaxed-listening'], [q('word') + 0.55, 'owen/idea-pointing-up']]} x={325} y={730} h={600} flip shadow={0} phase={2} />
         <div style={{position: 'absolute', left: 150, top: 20, transform: `scale(${pop(frame, q('word') + 0.15, 11)})`, transformOrigin: '20% 100%'}}>
           <Bubble size={34}>“summer…”</Bubble>
         </div>
