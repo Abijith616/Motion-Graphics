@@ -2,8 +2,8 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {useCurrentFrame} from '../frame';
 import {DrawPath, Note, PlayIcon, SeqCard} from '../components/Music';
-import {Backdrop} from '../components/Sprite';
-import {Pose} from '../components/Pose';
+import {Backdrop, FLOOR} from '../components/Sprite';
+import {Cast, castTop} from '../components/Cast';
 import {pop, prog, range} from '../lib';
 import {SceneDef, sx} from '../scene';
 import {P, SEQ, head} from '../theme';
@@ -15,20 +15,22 @@ const N = 8;
 const CARD_T = (i: number) => q('once') + 0.25 + i * 0.42;
 const CX = (i: number) => 180 + i * 165;
 const CY = 200;
+/** Owen's spot on the near part of the park path. */
+const OWEN = {x: 1330, y: 1030};
 
 const Autoplay: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / 30;
   const k = range(frame, A, B, 0, 1);
-  // walking: glide + step bob + slight rock
-  const walkX = 420 + k * 360;
-  const step = Math.abs(Math.sin(t * Math.PI * 1.9));
-  const h = 640;
-  const headX = walkX + 8;
-  const headY = 1030 - h * 0.95 - step * 10;
+  // Owen stands on the park path, eyes closed, the song playing on by itself
+  const top = castTop('owen', 'Relaxed / Listening', OWEN.x, OWEN.y, FLOOR.park(OWEN.y));
+  const headX = top.x;
+  const headY = top.y + 20;
   return (
     <AbsoluteFill>
-      <Backdrop name="park" k={k} s0={1.1} s1={1.14} x0={0} x1={-70} origin="40% 60%" />
+      <Backdrop name="park" k={k} s0={1} s1={1.03} origin="65% 85%">
+        <Cast who="owen" beats={[[0, 'Relaxed / Listening']]} x={OWEN.x} y={OWEN.y} ppm={FLOOR.park(OWEN.y)} />
+      </Backdrop>
       {/* notes leaking out of his head, drifting up toward the card trail */}
       {new Array(8).fill(0).map((_, i) => {
         const p = ((t - A) * 0.6 + i / 8) % 1;
@@ -38,7 +40,6 @@ const Autoplay: React.FC = () => {
           </div>
         );
       })}
-      <Pose k="owen/walk-right-stride" x={walkX} y={1030 - step * 10} h={h} rot={Math.sin(t * Math.PI * 1.9) * 2} sy={1 + step * 0.012} />
 
       {/* the sequence keeps playing by itself: cards keep appearing */}
       {new Array(N).fill(0).map((_, i) => {

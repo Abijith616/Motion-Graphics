@@ -2,8 +2,8 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {useCurrentFrame} from '../frame';
 import {DrawPath, Headline, NoteHalo, SeqCard} from '../components/Music';
-import {Backdrop} from '../components/Sprite';
-import {Actor, PoseKey, poseHead} from '../components/Pose';
+import {Backdrop, FLOOR} from '../components/Sprite';
+import {Cast, castTop} from '../components/Cast';
 import {pop, prog, range} from '../lib';
 import {SceneDef, sx} from '../scene';
 import {P, SEQ, body} from '../theme';
@@ -12,38 +12,32 @@ import {q, qe} from '../time';
 const A = 2.6; // scene in (under the logo iris)
 const B = q('repeated') - 0.2;
 
-/** Owen standing in his living room; returns his head-top point for halos. */
-export const HERO = {x: 1290, y: 1066, h: 860};
-export const heroHead = (x = HERO.x, h = HERO.h, y = HERO.y, k: PoseKey = 'owen/relaxed-listening') => {
-  const p = poseHead(k, x, y, h);
-  return {x: p.x + h * 0.03, y: p.y + h * 0.02};
-};
-
-/** Owen acting through `beats` (pose changes pop), with an optional little "listening" sway. */
-export const Hero: React.FC<{beats?: [number, PoseKey][]; x?: number; y?: number; h?: number; flip?: boolean; sway?: number}> = ({beats = [[0, 'owen/relaxed-listening']], x = HERO.x, y = HERO.y, h = HERO.h, flip, sway = 0}) => {
-  const frame = useCurrentFrame();
-  const rot = Math.sin(frame / 14) * 1.4 * sway;
-  return <Actor beats={beats} x={x} y={y} h={h} flip={flip} rot={rot} shadow={0.25} />;
+/** Where Owen stands in his living room (beside the sofa, on the floor by the plant), and Milo's spot on the sofa seat. */
+export const HERO = {x: 1590, y: 815};
+export const HERO_PPM = FLOOR.living_room(HERO.y);
+export const MILO = {x: 880, y: 742, ppm: FLOOR.living_room(880)}; // sits on the seat: sofa's own depth (its feet at y 880)
+/** Top of Owen's head (slightly inside the hair) for halos and marks. */
+export const heroHead = (pose: string, x = HERO.x, flip = false) => {
+  const p = castTop('owen', pose, x, HERO.y, HERO_PPM, flip);
+  return {x: p.x, y: p.y + p.h * 0.03};
 };
 
 const Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const k = range(frame, A, B, 0, 1);
-  const enter = pop(frame, A + 0.25, 14);
-  const hh = heroHead();
+  const hh = heroHead('Relaxed / Listening');
   // prediction strip: three known parts, then "?" that resolves into the next part
   const stripIn = q('predict') - 0.25;
   const resolve = qe('next1') - 0.15;
   return (
     <AbsoluteFill>
-      <Backdrop name="living_room" k={k} s0={1.06} s1={1.13} origin="60% 55%" x0={-30} x1={-60} />
+      <Backdrop name="living_room" k={k} s0={1} s1={1.03} origin="65% 60%">
+        <Cast who="milo" beats={[[0, 'Purring / Happy Closed Eyes'], [q('predict') + 0.25, 'Curious / Head Tilt']]} x={MILO.x} y={MILO.y} ppm={MILO.ppm} />
+        <Cast who="owen" beats={[[0, 'Relaxed / Listening'], [q('predict') - 0.05, 'Idea / Pointing Up']]} x={HERO.x} y={HERO.y} ppm={HERO_PPM} />
+        <NoteHalo x={hh.x} y={hh.y + 6} p={pop(frame, q('familiar'), 13)} speed={0.32} rx={110} ry={28} />
+      </Backdrop>
       {/* warm wash pulls focus to the hero */}
-      <AbsoluteFill style={{background: `radial-gradient(ellipse at 68% 45%, transparent 30%, ${P.plum}55 100%)`}} />
-      <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translateY(${(1 - enter) * 80}px)`}}>
-        <Hero beats={[[0, 'owen/relaxed-listening'], [q('predict') - 0.05, 'owen/idea-pointing-up']]} sway={prog(frame, q('familiar'), 0.6) * (1 - prog(frame, q('predict') - 0.1, 0.3))} />
-      </div>
-      <Actor beats={[[0, 'milo/purring-happy-closed-eyes'], [q('predict') + 0.25, 'milo/curious-head-tilt']]} x={1790} y={1084} h={270} shadow={0.25} phase={1.3} />
-      <NoteHalo x={hh.x} y={hh.y + 6} p={pop(frame, q('familiar'), 13)} speed={0.32} />
+      <AbsoluteFill style={{background: `radial-gradient(ellipse at 68% 45%, transparent 30%, ${P.plum}40 100%)`}} />
 
       {/* title card */}
       <div style={{position: 'absolute', left: 90, top: 250, width: 820, height: 440, borderRadius: 40, background: `${P.plum}D9`, opacity: Math.min(prog(frame, A + 0.4, 0.4), 1 - prog(frame, B - 0.35, 0.35)), transform: `scale(${0.94 + 0.06 * prog(frame, A + 0.4, 0.5)})`}} />
@@ -84,8 +78,8 @@ export const S1: SceneDef[] = [
     from: A,
     C: Hook,
     enter: 'iris',
-    ix: 1300,
-    iy: 420,
+    ix: 1590,
+    iy: 380,
     sfx: [sx(A + 0.5, 'whoosh', 0.12), sx(q('familiar'), 'shimmer', 0.1), sx(q('predict') - 0.25, 'pop', 0.1), sx(q('predict') - 0.12, 'pop', 0.08), sx(q('predict'), 'pop', 0.08), sx(qe('next1') - 0.1, 'ding', 0.12)],
   },
 ];

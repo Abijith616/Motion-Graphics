@@ -3,22 +3,25 @@ import {AbsoluteFill} from 'remotion';
 import {useCurrentFrame} from '../frame';
 import {BrandBackground, Wordmark, tagFont, BRAND} from '../brand/Noosphere';
 import {Bubble, Note} from '../components/Music';
-import {Backdrop} from '../components/Sprite';
-import {Actor} from '../components/Pose';
+import {Backdrop, FLOOR} from '../components/Sprite';
+import {Cast, castTop} from '../components/Cast';
 import {pop, prog, range} from '../lib';
 import {SceneDef, sx} from '../scene';
 import {P, SEQ, body} from '../theme';
 import {DURATION_SEC, VO_END, q} from '../time';
 
 const A = q('see') - 0.15;
-const CARD = VO_END + 0.35; // brand end card wipes in after the last word
+const CARD = VO_END + 0.35;
+const MAYA = {x: 1170, y: 1025};
+const OWEN = {x: 1420, y: 1040};
+const DOG = {x: 1640, y: 1050}; // brand end card wipes in after the last word
 
 const Outro: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / 30;
   const k = range(frame, A, CARD + 1, 0, 1);
-  const wave = Math.sin(t * 10) * 4;
   const wipe = prog(frame, CARD, 0.7);
+  const oh = castTop('owen', 'Waving / Smiling', OWEN.x, OWEN.y, FLOOR.park(OWEN.y));
   const word = pop(frame, CARD + 0.35, 14);
   const tag = prog(frame, CARD + 0.9, 0.6);
   const btn = pop(frame, CARD + 1.3, 11);
@@ -27,13 +30,15 @@ const Outro: React.FC = () => {
   const endFade = prog(frame, DURATION_SEC - 0.6, 0.55);
   return (
     <AbsoluteFill>
-      <Backdrop name="park" k={k} s0={1.08} s1={1.12} origin="50% 70%" />
-      <Actor beats={[[0, 'maya/relaxed-holding-cup-aside'], [A + 0.35, 'maya/explaining-open-smile']]} x={820} y={1050} h={680} shadow={0.3} phase={1} />
-      <Actor beats={[[0, 'owen/waving-smiling']]} x={1240} y={1050} h={700} rot={wave * 0.4} shadow={0.3} />
-      <Actor beats={[[0, 'buddy/sitting-tongue-out']]} x={1530} y={1062} h={390} rot={Math.sin(t * 6) * 1.5} shadow={0.3} phase={2} />
-      <div style={{position: 'absolute', left: 880, top: 250, transform: `scale(${pop(frame, A + 0.25, 10)})`, transformOrigin: '90% 100%'}}>
-        <Bubble size={52} right>See you!</Bubble>
-      </div>
+      <Backdrop name="park" k={k} s0={1} s1={1.03} origin="65% 90%">
+        {/* the three of them on the near part of the park path, at the park's own scale */}
+        <Cast who="maya" beats={[[0, 'Relaxed / Holding Cup Aside'], [A + 0.35, 'Explaining / Open Smile']]} x={MAYA.x} y={MAYA.y} ppm={FLOOR.park(MAYA.y)} />
+        <Cast who="owen" beats={[[0, 'Waving / Smiling']]} x={OWEN.x} y={OWEN.y} ppm={FLOOR.park(OWEN.y)} />
+        <Cast who="buddy" beats={[[0, 'Sitting / Tongue Out']]} x={DOG.x} y={DOG.y} ppm={FLOOR.park(DOG.y)} />
+        <div style={{position: 'absolute', left: oh.x - 330, top: oh.y - 120, transform: `scale(${pop(frame, A + 0.25, 10)})`, transformOrigin: '90% 100%'}}>
+          <Bubble size={44} right>See you!</Bubble>
+        </div>
+      </Backdrop>
       {new Array(6).fill(0).map((_, i) => {
         const p = ((t - A) * 0.5 + i / 6) % 1;
         return (

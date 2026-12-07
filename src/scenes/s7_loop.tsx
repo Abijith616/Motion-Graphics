@@ -1,5 +1,5 @@
 import React from 'react';
-import {Actor} from '../components/Pose';
+import {Cast} from '../components/Cast';
 import {AbsoluteFill, interpolate} from 'remotion';
 import {useCurrentFrame} from '../frame';
 import {DrawPath, PlayIcon, SeqCard, Tag} from '../components/Music';
@@ -86,9 +86,7 @@ const Loop: React.FC = () => {
       </div>
       <Tag x={C0.x} y={100} at={LOOP_AT + 0.2} title="A LOOP" color={P.crimson} align="center" size={64} />
       {/* Owen: hums along, then has had enough of the replay */}
-      <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translateX(${(1 - pop(frame, A + 0.35, 14)) * -420}px)`}}>
-        <Actor beats={[[0, 'owen/relaxed-listening'], [q('replay') + 0.2, 'owen/frustrated-covering-ears']]} x={260} y={962} h={640} shadow={0.25} />
-      </div>
+      <Cast who="owen" beats={[[0, 'Relaxed / Listening'], [q('replay') + 0.2, 'Frustrated / Covering Ears']]} x={260} y={962} ppm={355} o={prog(frame, A + 0.3, 0.35)} />
       {/* replay counter */}
       <div style={{position: 'absolute', left: C0.x, top: 960, transform: `translate(-50%, -50%) scale(${pop(frame, q('replay') - 0.1, 12)})`, fontFamily: head, fontWeight: 700, fontSize: 60, color: P.paper, background: P.plum, padding: '6px 34px', borderRadius: 24, letterSpacing: 3}}>
         REPLAY × {Math.max(1, n)}

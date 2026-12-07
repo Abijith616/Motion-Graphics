@@ -3,7 +3,7 @@ import {Composition, Folder, Still} from 'remotion';
 import {DURATION_SEC, Video} from './Video';
 import {LogoCardDark, LogoCardLight, LogoTransition, logoTransitionFrames} from './brand/Noosphere';
 import {FPS, H, W} from './theme';
-import {PoseSheet} from './components/Pose';
+import {CastSheet} from './components/Cast';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -14,7 +14,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="LogoTransition" component={LogoTransition} durationInFrames={logoTransitionFrames(FPS)} fps={FPS} width={W} height={H} defaultProps={{}} />
     </Folder>
     <Folder name="Rigs">
-      <Still id="PoseSheet" component={PoseSheet} width={W} height={H} />
+      <Still id="CastSheet" component={CastSheet} width={W} height={H} />
     </Folder>
   </>
 );

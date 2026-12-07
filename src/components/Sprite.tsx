@@ -68,39 +68,45 @@ export const Sprite: React.FC<{
   );
 };
 
-/** Full-frame painted background with a slow camera move (scale + pan in px, interpolated by `k` 0..1). */
-export const Backdrop: React.FC<{name: 'living_room' | 'park' | 'studio'; k: number; s0?: number; s1?: number; x0?: number; x1?: number; y0?: number; y1?: number; origin?: string}> = ({
+/**
+ * Full-frame painted background with a slow camera move (scale + pan in px, interpolated by `k` 0..1).
+ * `children` live in the background's own coordinates (1920x1080, before the camera move), so a
+ * character placed on the floor stays on that spot of the floor while the camera drifts.
+ */
+export const Backdrop: React.FC<{name: 'living_room' | 'park' | 'studio'; k: number; s0?: number; s1?: number; x0?: number; x1?: number; y0?: number; y1?: number; origin?: string; children?: React.ReactNode}> = ({
   name,
   k,
-  s0 = 1.04,
-  s1 = 1.1,
+  s0 = 1,
+  s1 = 1.03,
   x0 = 0,
   x1 = 0,
   y0 = 0,
   y1 = 0,
   origin = '50% 50%',
+  children,
 }) => {
   const s = s0 + (s1 - s0) * k;
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <Img
-        src={staticFile(`art/bg/${name}.jpg`)}
-        style={{
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          transformOrigin: origin,
-          transform: `translate(${x0 + (x1 - x0) * k}px, ${y0 + (y1 - y0) * k}px) scale(${s})`,
-        }}
-      />
+      <AbsoluteFill style={{transformOrigin: origin, transform: `translate(${x0 + (x1 - x0) * k}px, ${y0 + (y1 - y0) * k}px) scale(${s})`}}>
+        <Img src={staticFile(`art/bg/${name}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        {children}
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
 
-/** Soft flat ground shadow (plum, never black). */
-export const Shadow: React.FC<{x: number; y: number; w: number; o?: number}> = ({x, y, w, o = 0.35}) => (
-  <div style={{position: 'absolute', left: x - w / 2, top: y - w * 0.07, width: w, height: w * 0.14, borderRadius: '50%', background: P.plum, opacity: o}} />
-);
+/**
+ * Floor scale of each painted background: px per metre for something standing with its feet at
+ * screen y (background coordinates). Measured from the furniture in each painting
+ * (living room: sofa back 0.9 m, coffee table 0.45 m, desk 0.75 m, bookcase, wall height;
+ * studio: sideboard 0.75 m; park: bench 0.85 m and lamp posts, horizon at the end of the path).
+ */
+export const FLOOR = {
+  living_room: (y: number) => (y - 438) / 1.25,
+  studio: (y: number) => 360 + (y - 930) * 0.3,
+  park: (y: number) => (y - 620) / 1.6,
+};
 
 // ------------------------------------------------------------------ generated vector backgrounds
 

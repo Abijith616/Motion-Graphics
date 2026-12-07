@@ -2,8 +2,8 @@ import React from 'react';
 import {AbsoluteFill, interpolate} from 'remotion';
 import {useCurrentFrame} from '../frame';
 import {DrawPath, Note, PlayIcon, SeqCard, Tag} from '../components/Music';
-import {Backdrop, Sprite} from '../components/Sprite';
-import {Actor} from '../components/Pose';
+import {Backdrop, FLOOR, Sprite} from '../components/Sprite';
+import {Cast} from '../components/Cast';
 import {pop, prog, range} from '../lib';
 import {SceneDef, sx} from '../scene';
 import {P, SEQ, head} from '../theme';
@@ -15,6 +15,7 @@ const B = q('trigger') - 0.2;
 export const SLOT = (i: number) => 1290 + i * 155;
 const CY = 470;
 const SPEAKER = {x: 567, y: 600};
+const MAYA = {x: 1010, y: 990};
 
 /** Sound rings leaving the speaker. */
 const SoundRings: React.FC<{x: number; y: number; o?: number}> = ({x, y, o = 1}) => {
@@ -37,22 +38,22 @@ const Sequence: React.FC = () => {
   // play counter ticks up fast while "repeated listening" is said
   const plays = Math.round(interpolate(prog(frame, q('repeated') + 0.15, 1.5), [0, 1], [1, 48]));
   const counterIn = pop(frame, q('repeated') + 0.05, 12);
-  const listenSway = Math.sin(frame / 9) * 1.2;
   return (
     <AbsoluteFill>
-      <Backdrop name="studio" k={k} s0={1.02} s1={1.07} origin="30% 60%" />
-      <SoundRings x={SPEAKER.x + 40} y={SPEAKER.y - 10} o={prog(frame, A + 0.2, 0.4)} />
-      {/* floating notes from the speaker */}
-      {new Array(6).fill(0).map((_, i) => {
-        const p = ((t - A) * 0.45 + i / 6) % 1;
-        return (
-          <div key={i} style={{position: 'absolute', left: SPEAKER.x + 60 + p * 300, top: SPEAKER.y - 60 - p * 260 + Math.sin(p * 9 + i) * 20, opacity: Math.sin(p * Math.PI) * 0.9, transform: `rotate(${Math.sin(p * 6 + i) * 15}deg)`}}>
-            <Note size={44} color={SEQ[i % 4]} kind={i % 2 ? 2 : 1} />
-          </div>
-        );
-      })}
-      <Sprite name="prop/speaker" x={1790} y={1090} h={300} />
-      <Actor beats={[[0, 'maya/relaxed-holding-cup-aside'], [q('repeated') + 0.35, 'maya/talking-eyes-closed']]} x={960} y={1012} h={700} rot={listenSway} shadow={0.25} />
+      <Backdrop name="studio" k={k} s0={1} s1={1.03} origin="40% 70%">
+        <SoundRings x={SPEAKER.x + 40} y={SPEAKER.y - 10} o={prog(frame, A + 0.2, 0.4)} />
+        {/* floating notes from the speaker */}
+        {new Array(6).fill(0).map((_, i) => {
+          const p = ((t - A) * 0.45 + i / 6) % 1;
+          return (
+            <div key={i} style={{position: 'absolute', left: SPEAKER.x + 60 + p * 300, top: SPEAKER.y - 60 - p * 260 + Math.sin(p * 9 + i) * 20, opacity: Math.sin(p * Math.PI) * 0.9, transform: `rotate(${Math.sin(p * 6 + i) * 15}deg)`}}>
+              <Note size={44} color={SEQ[i % 4]} kind={i % 2 ? 2 : 1} />
+            </div>
+          );
+        })}
+        <Sprite name="prop/speaker" x={1790} y={1075} h={FLOOR.studio(1075) * 0.75} />
+        <Cast who="maya" beats={[[0, 'Relaxed / Holding Cup Aside'], [q('repeated') + 0.35, 'Talking / Eyes Closed']]} x={MAYA.x} y={MAYA.y} ppm={FLOOR.studio(MAYA.y)} />
+      </Backdrop>
       {/* play counter */}
       <div style={{position: 'absolute', left: 960, top: 230, transform: `translate(-50%, -50%) scale(${counterIn})`, display: 'flex', alignItems: 'center', gap: 14, background: P.plum, padding: '12px 30px 12px 18px', borderRadius: 50, boxShadow: `0 8px 0 ${P.plumDeep}55`, opacity: 1 - prog(frame, q('stores') + 0.6, 0.4)}}>
         <PlayIcon size={52} color={P.mustard} replay spin={frame * 6} />

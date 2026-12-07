@@ -1,0 +1,192 @@
+{
+ "owen": {
+  "file": "cast/owen.html",
+  "seqs": {
+   "seq-front": {
+    "vb": [
+     85,
+     0,
+     760,
+     1265
+    ],
+    "ground": 1245.9,
+    "cx": 465
+   },
+   "seq-walk": {
+    "vb": [
+     120,
+     0,
+     600,
+     1265
+    ],
+    "ground": 1246.6,
+    "cx": 420
+   }
+  },
+  "poses": {
+   "Relaxed / Listening": {
+    "seq": "seq-front",
+    "top": 19.5,
+    "left": 218.9,
+    "right": 620.4,
+    "bottom": 1246.6
+   },
+   "Idea / Pointing Up": {
+    "seq": "seq-front",
+    "top": 17.6,
+    "left": 219.1,
+    "right": 699.4,
+    "bottom": 1245.6
+   },
+   "Explaining / Open Hand": {
+    "seq": "seq-front",
+    "top": 11.9,
+    "left": 168.6,
+    "right": 816.9,
+    "bottom": 1246
+   },
+   "Frustrated / Covering Ears": {
+    "seq": "seq-front",
+    "top": 17.6,
+    "left": 147.5,
+    "right": 650.3,
+    "bottom": 1245.9
+   },
+   "Waving / Smiling": {
+    "seq": "seq-front",
+    "top": 14.5,
+    "left": 112.7,
+    "right": 628.8,
+    "bottom": 1245.5
+   },
+   "Walk Left Stride": {
+    "seq": "seq-walk",
+    "top": 32,
+    "left": 184.1,
+    "right": 658.4,
+    "bottom": 1246.3
+   },
+   "Walk Right Stride": {
+    "seq": "seq-walk",
+    "top": 32,
+    "left": 188.6,
+    "right": 657.9,
+    "bottom": 1246.6
+   }
+  }
+ },
+ "maya": {
+  "file": "cast/maya.html",
+  "seqs": {
+   "seq-front": {
+    "vb": [
+     20,
+     0,
+     840,
+     1265
+    ],
+    "ground": 1246.1,
+    "cx": 440
+   }
+  },
+  "poses": {
+   "Talking / Eyes Closed": {
+    "seq": "seq-front",
+    "top": 23.6,
+    "left": 243,
+    "right": 815.1,
+    "bottom": 1246.5
+   },
+   "Explaining / Open Smile": {
+    "seq": "seq-front",
+    "top": 16.6,
+    "left": 41,
+    "right": 627.6,
+    "bottom": 1246.1
+   },
+   "Relaxed / Holding Cup Aside": {
+    "seq": "seq-front",
+    "top": 26,
+    "left": 238.5,
+    "right": 798.8,
+    "bottom": 1245.9
+   }
+  }
+ },
+ "buddy": {
+  "file": "cast/buddy.html",
+  "seqs": {
+   "seq-dog": {
+    "vb": [
+     0,
+     0,
+     960,
+     960
+    ],
+    "ground": 922,
+    "cx": 480
+   }
+  },
+  "poses": {
+   "Trotting / Ball in Mouth": {
+    "seq": "seq-dog",
+    "top": 235.6,
+    "left": 32.5,
+    "right": 926.4,
+    "bottom": 922
+   },
+   "Sitting / Tongue Out": {
+    "seq": "seq-dog",
+    "top": 168.7,
+    "left": 190.9,
+    "right": 878,
+    "bottom": 924.3
+   },
+   "Jumping / Happy Leap": {
+    "seq": "seq-dog",
+    "top": 40.4,
+    "left": 49.2,
+    "right": 910.9,
+    "bottom": 920.5
+   }
+  }
+ },
+ "milo": {
+  "file": "cast/milo.html",
+  "seqs": {
+   "seq-cat": {
+    "vb": [
+     0,
+     0,
+     940,
+     1010
+    ],
+    "ground": 989.1,
+    "cx": 470
+   }
+  },
+  "poses": {
+   "Purring / Happy Closed Eyes": {
+    "seq": "seq-cat",
+    "top": 109.5,
+    "left": 146.5,
+    "right": 712.1,
+    "bottom": 997
+   },
+   "Curious / Head Tilt": {
+    "seq": "seq-cat",
+    "top": 27.3,
+    "left": 110,
+    "right": 808.3,
+    "bottom": 989.1
+   },
+   "Grumpy / Flattened Ears": {
+    "seq": "seq-cat",
+    "top": 168,
+    "left": 133,
+    "right": 881.2,
+    "bottom": 890.9
+   }
+  }
+ }
+}
